@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+  <title>Project 3</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f3f6f9;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 20px;
+    }
+
+    .table-container {
+      width: 95%;
+      margin: 0 auto;
+    }
+* {
+  box-sizing: border-box;
+}
+.table-header-bar {
+  width: 100%;
+  height: 38px;
+  background: linear-gradient(to left, #367588 0%, #367588b0 70%, transparent 100%);
+  display: flex;
+  align-items: center;
+  padding-right: 15px;
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  border-top-left-radius: 6px;
+  border-bottom: none !important;
+  text-align: center;
+  border-top-right-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+ position: sticky;
+  top: 0;
+  z-index: 100; 
+}
+
+
+    table {
+      width: 100%;
+      border-top: none !important;
+      border-collapse: collapse;
+      table-layout: fixed;
+      background-color: #ffffff;
+      border: 1px solid #ccc;
+    }
+    table, thead, tbody, tr {
+  direction: ltr;
+}
+  td {
+  border: 1px solid #ccc;
+  padding: 4px 6px; /* reduced vertical padding */
+  font-size: 13px;
+  text-align: center;
+  background-color: #fff;
+  line-height: 1.2;
+}
+
+th {
+  position: sticky;
+  top: 38px;
+  background: #e9ecef;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 5px 6px; /* also reduce header padding */
+  border: 1px solid #ccc;
+  z-index: 10;
+}
+td, th {
+  height: 30px; /* fixed height if you want consistent row size */
+
+}
+
+
+    tr:nth-child(even) td {
+      background-color: #fdfdfd;
+    }
+
+    tr:hover td {
+      background-color: #f1f1f1;
+    }
+
+
+    td[contenteditable="true"]:focus {
+      outline: none;
+      box-shadow: inset 0 0 0 2px #367588;
+      background-color: #ffffff;
+    }
+    
+
+    .dropdown-cell {
+      background-color: #e0e0e0;
+      padding: 0;
+    }
+
+    .dropdown-cell select {
+      width: 100%;
+      height: 100%;
+        font-family: 'Cairo', sans-serif; /* ✅ same font */
+  font-size: 13px;                  /* ✅ same size */
+  font-weight: 600;    
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px;
+      appearance: none;
+      outline: none;
+      cursor: pointer;
+      text-align: center;
+text-align-last: center;
+direction: ltr;
+    }
+.add-btn-wrapper {
+  width: 95%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  margin-top: -14px; /* nudged up to feel attached */
+  padding-bottom: 30px;
+  position: relative;
+}
+
+#add-row-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #367588;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+  position: relative;
+  top: 0;
+}
+
+#add-row-btn:hover {
+  background-color: #2c5d6b;
+  transform: scale(1.1);
+}
+
+.date-cell {
+  cursor: pointer;
+  user-select: none;
+  color: #333;
+  background-color: #fff;
+}
+
+.date-cell:hover {
+  background-color: #f1f5f9;
+}
+
+.custom-date-popup {
+  position: absolute;
+  background: white;
+  border: 1px solid #ccc;
+  padding: 5px;
+  display: grid;
+  grid-template-columns: repeat(7, 30px);
+  gap: 3px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  z-index: 9999;
+}
+
+.custom-date-popup button {
+  background: #f5f5f5;
+  border: none;
+  padding: 5px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.custom-date-popup select {
+  grid-column: span 7;
+  margin-bottom: 5px;
+  font-size: 12px;
+  padding: 3px;
+}
+
+.summary-card {
+  width: 90%;
+  max-width: 420px;
+  margin: 10px auto;
+  padding: 10px 16px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.summary-title {
+  width: 100%;
+  text-align: center;
+  border-top: 1px solid #ccc;
+  margin-bottom: 4px;
+  font-size: 14px;
+  color: #444;
+  font-weight: 500;
+  font-family: 'Cairo', sans-serif;
+}
+
+.summary-title span {
+  position: relative;
+  top: -14px;
+  background: #fff;
+  padding: 0 10px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.summary-values {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.value-box {
+  width: 150px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #f2f6f9, #fbfdfe);
+  box-shadow: inset 0 0 0 1px #d0d8df;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s ease;
+}
+
+.value-box:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.value-label {
+  font-family: 'Cairo', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  color: #333;
+  margin-bottom: 1px;
+}
+.value-separator {
+  width: 50%;
+  height: 1px;
+  background-color: #ccc;
+  margin: 4px 0;
+}
+
+.value-number {
+  font-size: 18px;
+  font-weight: bold;
+  color: #367588;
+}
+
+#overlay-page {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff;
+  z-index: 9999;
+  transition: left 0.35s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 3px 0 10px rgba(0, 0, 0, 0.15);
+}
+
+#overlay-page.active {
+  left: 0;
+}
+
+#openOverlay {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  background-color: #367588;
+  color: #fff;
+  padding: 8px 12px;
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+  cursor: pointer;
+  z-index: 10000;
+  font-size: 18px;
+}
+
+#closeOverlay {
+  position: absolute; /* 🔥 was relative or flex item */
+  top: 10px;
+  right: 10px;
+  background-color: #367588;
+  color: #fff;
+  padding: 8px 12px;
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 10001;
+}
+
+
+.overlay-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+.top-section {
+  direction: rtl;
+  font-family: 'Cairo', sans-serif;
+  background: #fff;
+  padding: 0 20px 0 20px;  /* 🔥 remove all vertical padding */
+  margin: 0;
+  position: relative;
+  top: 0;
+}
+
+
+.summary-line {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #111;
+  margin-bottom: 8px;
+}
+
+.inline-num {
+  display: inline-block;
+  min-width: 60px;
+  text-align: center;
+  border-bottom: 1px dashed #ccc;
+  padding: 0 4px;
+}
+
+.highlight {
+  color: #367588;
+  font-weight: bold;
+  font-size: 15px;
+  padding: 0 5px;
+}
+
+.section-divider {
+  margin: 20px auto 10px auto;
+  border: none;
+  border-top: 1px solid #999;
+  width: 90%;
+}
+
+.report-container {
+  direction: rtl;
+  font-family: 'Cairo', sans-serif;
+  color: #000;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #fff;
+}
+
+.report-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.report-summary p {
+  font-size: 14px;
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+.report-list p {
+  font-size: 14px;
+  margin: 4px 0;
+  line-height: 1.5;
+}
+
+.report-total {
+  text-align: right;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #000;
+}
+.month-select {
+  all: unset;
+  font-family: 'Cairo', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #367588;
+  border-bottom: 1px dotted #aaa;
+  cursor: pointer;
+  margin: 0 1px;
+  padding: 0 2px;
+}
+.month-select:focus {
+  outline: none;
+  border-bottom: 1px solid #367588;
+}
+.section-two {
+  margin-top: 40px;
+}
+
+.section-two-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 10px;
+}
+
+.section-line {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px; /* ✅ Match section 1 */
+  font-weight: 600;
+  font-family: 'Cairo', sans-serif; /* ✅ Ensure same font */
+}
+
+
+.section-line .edit-number,
+.section-line .edit-date {
+  border: none;              /* ✅ Remove box */
+  padding: 0;                /* ✅ Remove spacing */
+  min-width: 50px;
+  text-align: center;
+  border-radius: 0;          /* ✅ Remove curve */
+  background: transparent;
+  color:#367588;   /* ✅ Like section 1 */
+  outline: none;
+  border-bottom: 1px dotted #999;  /* ✅ Dotted underline like section 1 */
+}
+#recovery-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 42px;
+  height: 42px;
+  background-color: #367588;
+  color: white;
+  font-size: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  cursor: pointer;
+  z-index: 1000;
+  transition: background 0.3s ease;
+}
+
+#recovery-btn:hover {
+  background-color: #2b5f70;
+}
+
+#recovery-panel {
+  position: fixed;
+  top: 0;
+  right: -300px;
+  width: 280px;
+  height: 100vh;
+  background: white;
+  box-shadow: -3px 0 8px rgba(0, 0, 0, 0.2);
+  transition: right 0.3s ease;
+  z-index: 999;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+#recovery-panel.open {
+  right: 0;
+}
+
+#recovery-header {
+  font-weight: bold;
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #367588;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 5px;
+}
+
+#recovery-list {
+  list-style: none;
+  padding: 0;
+}
+
+#recovery-list li {
+  background: #f1f5f9;
+  margin-bottom: 10px;
+  padding: 10px;
+  font-size: 13px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#recovery-list li:hover {
+  background: #e3eef3;
+}
+#floating-save-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 42px;
+  height: 42px;
+  background-color: #367588;
+  color: white;
+  font-size: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  cursor: pointer;
+  z-index: 1000;
+  transition: background 0.3s ease;;
+}
+
+.save-panel {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 300px;
+  height: 100%;
+  background: linear-gradient(to bottom, #ffffff, #f4f7fa);
+  border-left: 2px solid #367588;
+  box-shadow: -3px 0 10px rgba(0, 0, 0, 0.1);
+  padding: 20px 15px 60px;
+  transition: right 0.3s ease;
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+}
+
+.save-panel.active {
+  right: 0;
+}
+
+.save-panel h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+  color: #367588;
+  text-align: center;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 8px;
+}
+
+/* Scrollable save slot container */
+.save-slot-container {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Each save slot design */
+.save-slot {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.save-slot strong {
+  color: #444;
+  font-weight: 600;
+}
+
+/* Buttons inside each slot */
+.save-slot button {
+  font-size: 12px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  background-color: #367588;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.save-slot button:hover {
+  background-color: #2c5d6b;
+}
+
+/* Close button at fixed bottom */
+#close-save-panel {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  padding: 8px 0;
+  background-color: #c0392b;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+#close-save-panel:hover {
+  background-color: #a6281c;
+}
+.trash-slot {
+  margin-top: 12px;
+  padding: 8px;
+  text-align: center;
+  background: #fceeee;
+  border: 1px solid #e0a1a1;
+  color: #b30000;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.trash-slot:hover {
+  background: #f9d6d6;
+}
+@media print {
+  .add-btn-wrapper,
+  #floating-save-btn {
+    display: none !important; 
+  }
+}
+@media print {
+  .table-header-bar {
+    background: #367588 !important; 
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+@media print {
+  .value-separator {
+    background-color: #ccc !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+@media print and (orientation: landscape) {
+  .summary-card {
+    display: flex !important;
+    flex-direction: row !important; /* was column */
+    justify-content: flex-start !important;
+    align-items: center !important;
+    width: fit-content !important;
+    margin: 24px auto 0 !important;
+    padding: 10px 16px !important;
+    border-left: 4px solid #367588 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    font-family: Arial, sans-serif;
+    gap: 40px;
+  }
+ .value-x {
+    font-size: 10px;
+    color: #555;
+    margin-top: 2px;
+  }
+  .summary-values {
+    display: flex !important;
+    flex-direction: row !important; /* switched to row */
+    gap: 30px !important;
+    align-items: center !important;
+  }
+
+  .value-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 8px !important;
+    border: 1px solid #ccc !important;
+    border-radius: 6px !important;
+    background: #f8f8f8 !important;
+    width: 110px !important;
+    text-align: center;
+  }
+
+  .value-label {
+    font-size: 12px !important;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 3px;
+  }
+
+  .value-number {
+    font-size: 14px !important;
+    font-weight: bold;
+    color: #367588;
+  }
+
+  .summary-title,
+  .value-separator,
+  .add-button {
+    display: none !important;
+  }
+}
+/* Make editable cells smaller in height */
+td[contenteditable="true"] {
+  padding: 1px 3px !important;
+  line-height: 1 !important;
+  font-size: 11px !important;
+  height: 18px !important;
+  max-height: 18px !important;
+  overflow: hidden !important;
+  vertical-align: middle !important;
+}
+tbody tr {
+  height: 20px !important;
+  max-height: 20px !important;
+}
+.final-sections-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.final-total-box {
+  flex: 1 1 320px;
+  max-width: 360px;
+  background: #ffffff;
+  border-left: 5px solid #367588;
+  border-radius: 8px;
+  padding: 18px 24px;
+  box-shadow: 0 0 10px rgba(54, 117, 136, 0.08);
+  font-family: 'Cairo', sans-serif;
+  direction: rtl;
+}
+
+.final-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: #2c5d6b;
+  margin-bottom: 10px;
+}
+
+.final-title {
+  font-weight: bold;
+  color: #367588;
+}
+
+.final-amount {
+  font-size: 18px;
+  font-weight: bold;
+  color: #1b3c42;
+}
+
+
+.final-meta {
+  font-size: 13px;
+  color: #444;
+  border-top: 1px dashed #ccc;
+  padding-top: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.final-date[contenteditable="true"]:focus {
+  outline: none;
+  border-bottom: 1px dashed #999;
+}
+@media print {
+  th {
+    position: static !important;
+    top: auto !important;
+  }
+}
+
+  </style>
+</head>
+<body>
+ <div id="overlay-page">
+  <div id="closeOverlay">&larr;</div>
+  <div class="overlay-content">
+    <div class="top-section">
+      <h2 class="report-title">
+        خلاصة حساب شركة الراق لشهر 
+        <select class="month-select">
+    <option>يناير</option>
+    <option>فبراير</option>
+    <option>مارس</option>
+    <option>إبريل</option>
+    <option>مايو</option>
+    <option>يونيو</option>
+    <option>يوليو</option>
+    <option>أغسطس</option>
+    <option>سبتمبر</option>
+    <option>أكتوبر</option>
+    <option>نوفمبر</option>
+    <option>ديسمبر</option>
+        </select>
+        2025
+      </h2>
+
+    <div class="summary-line">
+  دانية 180 مل شراب × 
+  <span contenteditable="true" class="inline-num">60739</span> كارتون × 
+  <span contenteditable="true" class="inline-num">4600</span> = 
+  <strong contenteditable="true" class="highlight" id="overlay-180-total">0</strong> دينار 
+  <select class="month-select">
+    <option>يناير</option>
+    <option>فبراير</option>
+    <option>مارس</option>
+    <option>إبريل</option>
+    <option>مايو</option>
+    <option>يونيو</option>
+    <option>يوليو</option>
+    <option>أغسطس</option>
+    <option>سبتمبر</option>
+    <option>أكتوبر</option>
+    <option>نوفمبر</option>
+    <option>ديسمبر</option>
+  </select>
+</div>
+
+<div class="summary-line">
+  دانية 240 مل حبيات × 
+  <span contenteditable="true" class="inline-num">45440</span> كارتون × 
+  <span contenteditable="true" class="inline-num">7100</span> = 
+  <strong id="overlay-240-total" class="highlight">0</strong> دينار 
+  <select class="month-select">
+      <option>يناير</option>
+    <option>فبراير</option>
+    <option>مارس</option>
+    <option>إبريل</option>
+    <option>مايو</option>
+    <option>يونيو</option>
+    <option>يوليو</option>
+    <option>أغسطس</option>
+    <option>سبتمبر</option>
+    <option>أكتوبر</option>
+    <option>نوفمبر</option>
+    <option>ديسمبر</option>
+  </select>
+</div>
+<hr class="section-divider">
+    </div>
+    
+    <div class="section-two">
+  <h2 class="report-title">
+    حساب إضافي لشهر 
+    <select class="month-select">
+         <option>يناير</option>
+    <option>فبراير</option>
+    <option>مارس</option>
+    <option>إبريل</option>
+    <option>مايو</option>
+    <option>يونيو</option>
+    <option>يوليو</option>
+    <option>أغسطس</option>
+    <option>سبتمبر</option>
+    <option>أكتوبر</option>
+    <option>نوفمبر</option>
+    <option>ديسمبر</option>
+    </select>
+
+  <div class="section-two-lines">
+    <!-- JS will generate these 10 rows -->
+     
+  </div>
+  <hr class="section-divider">
+</div>
+    <!-- section 3 -->
+<div class="final-sections-wrapper">
+  <!-- Section 1 Total -->
+  <div class="final-total-box">
+    <div class="final-info">
+      <span class="final-title">مجموع القسم الأول</span>
+      <span class="final-amount" id="final-sec1-total">٠ دينار</span>
+    </div>
+    <div class="final-meta">
+      <span>بتاريخ:</span>
+      <span contenteditable="true" class="final-date">2025/07/28</span>
+    </div>
+  </div>
+
+  <!-- Section 2 Total -->
+  <div class="final-total-box">
+    <div class="final-info">
+      <span class="final-title">مجموع القسم الثاني</span>
+      <span class="final-amount" id="final-sec2-total">٠ دينار</span>
+    </div>
+    <div class="final-meta">
+      <span>بتاريخ:</span>
+      <span contenteditable="true" class="final-date">2025/07/28</span>
+    </div>
+  </div>
+</div>
+
+  </div>
+</div>
+
+
+<div id="openOverlay">&rarr;</div>
+
+    <!-- table -->
+  <div class="table-container">
+    <div class="table-header-bar" contenteditable="true">
+      2025 شركة المشروع الثالث للتجارة العامة المحدودة
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Head 1</th>
+          <th>Head 2</th>
+          <th style="direction: rtl;">180 مل</th>
+          <th style="direction: rtl;">240 مل</th>
+          <th>التاريخ</th>
+          <th>المناطق</th>
+        </tr>
+      </thead>
+      <tbody>
+        <script>
+  const options = [
+    'أربیـل',
+    'دهـوك',
+    'زاخـو',
+    'کلـك',
+    'کرکوك',
+    'تکریـت',
+    'عقـرة',
+    'سلیمانیـة',
+    'کـلار',
+    'دیـانا'
+  ];
+
+  function createDropdownCell() {
+    const dropdownCell = document.createElement("td");
+    dropdownCell.classList.add("dropdown-cell");
+
+    const select = document.createElement("select");
+    options.forEach(opt => {
+      const option = document.createElement("option");
+      option.value = opt;
+      option.textContent = opt;
+      select.appendChild(option);
+    });
+
+    dropdownCell.appendChild(select);
+    return dropdownCell;
+  }
+
+ function createDateCell() {
+  const cell = document.createElement("td");
+  cell.classList.add("date-cell");
+  cell.textContent = "اختر التاريخ";
+
+  cell.addEventListener("click", () => {
+    document.querySelectorAll(".custom-date-popup").forEach(e => e.remove());
+
+    const popup = document.createElement("div");
+    popup.className = "custom-date-popup";
+
+    // Month selector
+    const monthSelect = document.createElement("select");
+    const months = [
+      "01", "02", "03", "04", "05", "06",
+      "07", "08", "09", "10", "11", "12"
+    ];
+    months.forEach((m, i) => {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = m;
+      monthSelect.appendChild(opt);
+    });
+    popup.appendChild(monthSelect);
+
+    // Try to get value from cell above
+    const row = cell.parentElement;
+    const table = row.parentElement;
+    const rows = Array.from(table.children);
+    const thisRowIndex = rows.indexOf(row);
+
+  let inheritedDate = null;
+
+if (thisRowIndex > 0) {
+  const aboveRow = rows[thisRowIndex - 1];
+  if (aboveRow && aboveRow.children[4]) {
+    const value = aboveRow.children[4].textContent.trim();
+    if (/^\d{2}\/\d{2}$/.test(value)) {
+      inheritedDate = value;
+    }
+  }
+}
+
+// Apply inherited date if found
+if (inheritedDate) {
+  const [d, m] = inheritedDate.split("/");
+  monthSelect.value = parseInt(m) - 1;
+}
+
+
+    // Create day buttons
+    for (let d = 1; d <= 31; d++) {
+      const dayBtn = document.createElement("button");
+      dayBtn.textContent = d.toString().padStart(2, "0");
+
+      // Highlight if matches inherited
+      if (inheritedDate && inheritedDate.startsWith(dayBtn.textContent)) {
+        dayBtn.style.background = "#cde";
+      }
+
+      dayBtn.onclick = () => {
+        const day = dayBtn.textContent;
+        const month = months[monthSelect.value];
+        const formatted = `${day}/${month}`;
+        cell.textContent = formatted;
+        popup.remove();
+      };
+
+      popup.appendChild(dayBtn);
+    }
+
+    document.body.appendChild(popup);
+
+    const rect = cell.getBoundingClientRect();
+    popup.style.top = `${rect.bottom + window.scrollY}px`;
+    popup.style.left = `${rect.left + window.scrollX}px`;
+
+    function closePopupImmediately(e) {
+      if (!popup.contains(e.target) && e.target !== cell) {
+        popup.remove();
+        document.removeEventListener("mousedown", closePopupImmediately);
+      }
+    }
+
+    document.addEventListener("mousedown", closePopupImmediately);
+  });
+
+  return cell;
+}
+
+  // Generate 10 initial rows
+  window.addEventListener('DOMContentLoaded', () => {
+    const tbody = document.querySelector("tbody");
+for (let i = 0; i < 10; i++) {
+  const row = document.createElement("tr");
+
+  for (let j = 0; j < 4; j++) {
+    const cell = document.createElement("td");
+    cell.setAttribute("contenteditable", "true");
+
+    // 💡 If j === 2 (3rd column), that's your 240ml column
+    if (j === 3) {
+      cell.classList.add("ml240");
+    }
+ if (j === 2) {
+    cell.classList.add("ml180"); // ✅ 180ml is column 3
+  }
+    row.appendChild(cell);
+  }
+
+  row.appendChild(createDateCell());
+  row.appendChild(createDropdownCell());
+  tbody.appendChild(row);
+}
+
+  });
+
+  // Used by the "+" button
+function addRow() {
+  const tbody = document.querySelector("tbody");
+  const row = document.createElement("tr");
+
+  for (let i = 0; i < 4; i++) {
+    const cell = document.createElement("td");
+    cell.setAttribute("contenteditable", "true");
+
+    // If i === 3, that's the 240ml column
+    if (i === 3) {
+      cell.classList.add("ml240");
+      cell.addEventListener("input", calculate240mlTotal); // Attach listener here
+    }
+
+    row.appendChild(cell);
+  }
+
+  row.appendChild(createDateCell());
+  row.appendChild(createDropdownCell());
+
+  tbody.appendChild(row);
+}
+
+  function updateTotals() {
+  let total240 = 0;
+  let total180 = 0;
+
+  const rows = document.querySelectorAll("tbody tr");
+  rows.forEach(row => {
+    const cells = row.querySelectorAll("td");
+
+    const val180 = parseFloat(cells[2]?.textContent.trim()) || 0;
+    const val240 = parseFloat(cells[3]?.textContent.trim()) || 0;
+
+    total180 += val180;
+    total240 += val240;
+  });
+
+  document.getElementById("total-180").textContent = total180;
+  document.getElementById("total-240").textContent = total240;
+}
+updateFinalSection1Total();
+
+// Trigger total update when any editable cell changes
+document.addEventListener("input", e => {
+  if (e.target.closest("td[contenteditable]")) {
+    updateTotals();
+      updateFinalSection1Total();
+  }
+});
+function updateFinalSection1Total() {
+  const val240 = parseFloat(document.getElementById("total-240")?.textContent.replace(/,/g, '')) || 0;
+  const val180 = parseFloat(document.getElementById("total-180")?.textContent.replace(/,/g, '')) || 0;
+
+  const finalDisplay = document.getElementById("final-sec1-total");
+  if (!finalDisplay) return;
+
+  const total = (val240 * 7100) + (val180 * 4600);
+  finalDisplay.textContent = total.toLocaleString('en-US') + ' دينار';
+}
+
+
+// Run once on page load
+window.addEventListener("DOMContentLoaded", () => {
+  updateTotals();
+});
+ document.getElementById("openOverlay").addEventListener("click", () => {
+    document.getElementById("overlay-page").classList.add("active");
+    document.getElementById("openOverlay").style.display = "none";
+      //calculate240mlTotal(); 
+  });
+
+  document.getElementById("closeOverlay").addEventListener("click", () => {
+    document.getElementById("overlay-page").classList.remove("active");
+    document.getElementById("openOverlay").style.display = "block";
+  });
+
+function calculate240mlTotal() {
+  const ml240Cells = document.querySelectorAll('td.ml240');
+  let total = 0;
+
+  ml240Cells.forEach(cell => {
+    const val = parseFloat(cell.textContent.trim());
+    if (!isNaN(val)) total += val;
+  });
+
+  const highlight240 = document.getElementById('overlay-240-total');
+  if (highlight240) {
+    const finalValue = total * 7100;
+    highlight240.textContent = finalValue.toLocaleString('en-US');
+  }
+
+  const valueBox = document.getElementById("total-240");
+  if (valueBox) {
+    valueBox.textContent = total;
+  }
+}
+
+function setupInputListeners240ml() {
+  document.addEventListener('input', (e) => {
+    if (e.target.closest('td.ml240')) {
+      calculate240mlTotal();
+      updateFinalSection1Total(); // 🔁 Also update final value
+    }
+  });
+}
+
+function calculate180mlTotal() {
+  const ml180Cells = document.querySelectorAll('td.ml180');
+  let total = 0;
+
+  ml180Cells.forEach(cell => {
+    const val = parseFloat(cell.textContent.trim());
+    if (!isNaN(val)) total += val;
+  });
+
+  const highlight180 = document.getElementById('overlay-180-total');
+  const finalValue = total * 4600;
+  highlight180.textContent = finalValue.toLocaleString('en-US');
+}
+
+function setupInputListeners180ml() {
+  document.addEventListener('input', (e) => {
+    if (e.target.closest('td.ml180')) {
+      calculate180mlTotal();
+      updateFinalSection1Total(); // 🔁 Also update the combined final
+    }
+  });
+}
+
+function generateSectionTwoLines() {
+  const sectionContainer = document.querySelector('.section-two-lines');
+  const infoText = [
+    'ملاحظة ١', 'ملاحظة ٢', 'ملاحظة ٣', 'ملاحظة ٤', 'ملاحظة ٥',
+    'ملاحظة ٦', 'ملاحظة ٧', 'ملاحظة ٨', 'ملاحظة ٩', 'ملاحظة ١٠'
+  ];
+
+  for (let i = 0; i < 10; i++) {
+    const line = document.createElement('div');
+    line.className = 'section-line';
+
+    const number = document.createElement('span');
+    number.className = 'edit-number';
+    number.contentEditable = true;
+    number.textContent = '0';
+
+    const text = document.createElement('span');
+    text.className = 'edit-text'; // ✅ this is crucial
+    text.contentEditable = true;
+    text.textContent = infoText[i];
+
+    const date = document.createElement('span');
+    date.className = 'edit-date';
+    date.contentEditable = true;
+    date.textContent = '2025/07/28';
+
+    line.appendChild(number);
+    line.appendChild(text);
+    line.appendChild(date);
+
+    sectionContainer.appendChild(line);
+  }
+}
+
+function setupAutoSelect(selector) {
+  document.querySelectorAll(selector).forEach(el => {
+    el.addEventListener('focus', () => {
+      requestAnimationFrame(() => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      });
+    });
+  });
+}
+function calculateSection2Total() {
+  let total = 0;
+  document.querySelectorAll('.edit-number').forEach(el => {
+    const val = parseFloat(el.textContent.trim());
+    if (!isNaN(val)) total += val;
+  });
+
+  const totalEl = document.getElementById('final-sec2-total');
+  if (totalEl) {
+    totalEl.textContent = total.toLocaleString('en-US') + ' دينار';
+  }
+}
+function updateFinalSection2Total() {
+  const values = document.querySelectorAll('.edit-number');
+  let total = 0;
+
+  values.forEach(el => {
+    const val = parseFloat(el.textContent.trim());
+    if (!isNaN(val)) total += val;
+  });
+
+  const output = document.getElementById('final-sec2-total');
+  if (output) {
+    output.textContent = total.toLocaleString('en-US') + ' دينار';
+  }
+}
+//////////////////////////////////////////////
+function setupSection2Listeners() {
+  document.querySelectorAll('.edit-number').forEach(el => {
+    el.addEventListener('input', calculateSection2Total);
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('floating-save-btn')?.addEventListener('click', () => {
+    document.getElementById('save-panel')?.classList.add('active');
+  });
+
+  document.getElementById('close-save-panel')?.addEventListener('click', () => {
+    document.getElementById('save-panel')?.classList.remove('active');
+  });
+  window.addEventListener("beforeprint", () => {
+  window.scrollTo(0, 0);
+});
+
+  document.getElementById('delete-saves')?.addEventListener('click', () => {
+  if (confirm("هل أنت متأكد من أنك تريد حذف جميع النسخ الاحتياطية؟")) {
+    localStorage.removeItem('disasterSaves');
+    document.getElementById('save-list').innerHTML = '';
+  }
+});
+
+});
+function refreshSavePanel() {
+  const saveList = document.getElementById('save-list');
+  if (!saveList) return;
+
+  saveList.innerHTML = ''; // Clear existing
+
+  const saves = JSON.parse(localStorage.getItem('disasterSaves')) || [];
+  saves.forEach((save, index) => {
+    const slot = document.createElement('div');
+    slot.className = 'save-slot';
+
+    const timestamp = new Date(save.timestamp).toLocaleString('en-US');
+
+    slot.innerHTML = `
+      <div><strong>النسخة ${index + 1}</strong><br><small>${timestamp}</small></div>
+      <button onclick="downloadSave(${index})">📥 تحميل</button>
+      <button onclick="loadSave(${index})">📂 تحميل</button>
+    `;
+
+    saveList.appendChild(slot);
+  });
+}
+
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Shift') {
+    const data = captureAllData();
+    saveToLocalStorage(data);
+    renderSaveSlots();
+  }
+});
+
+function captureAllData() {
+  const rows = [];
+  document.querySelectorAll('tbody tr').forEach(row => {
+    const cells = Array.from(row.querySelectorAll('td')).map(td => td.textContent.trim());
+    rows.push(cells);
+  });
+
+  const dropdowns = Array.from(document.querySelectorAll('select')).map(sel => sel.value);
+  const titles = Array.from(document.querySelectorAll('.report-title select')).map(sel => sel.value);
+
+  const section2 = [];
+  document.querySelectorAll('.section-line').forEach(line => {
+    const number = line.querySelector('.edit-number')?.textContent.trim();
+    const text = line.querySelector('span:nth-child(2)')?.textContent.trim();
+    const date = line.querySelector('.edit-date')?.textContent.trim();
+    section2.push({ number, text, date });
+  });
+
+  return {
+    timestamp: new Date().toLocaleString(),
+    rows, dropdowns, titles, section2
+  };
+}
+
+function saveToLocalStorage(data) {
+  let saves = JSON.parse(localStorage.getItem('disasterSaves') || '[]');
+  if (saves.length >= 4) saves.shift(); // keep last 4
+  saves.push(data);
+  localStorage.setItem('disasterSaves', JSON.stringify(saves));
+  refreshSavePanel(); // after saving new one
+}
+
+function renderSaveSlots() {
+  const container = document.getElementById('save-list');
+  container.innerHTML = '';
+  const saves = JSON.parse(localStorage.getItem('disasterSaves') || '[]').reverse();
+
+  saves.forEach((save, idx) => {
+    const div = document.createElement('div');
+    div.className = 'save-slot';
+    div.innerHTML = `
+      <strong>حفظ ${saves.length - idx}</strong><br>
+      ${save.timestamp}<br>
+      <button onclick="loadSave(${saves.length - 1 - idx})">Load</button>
+      <button onclick="downloadSave(${saves.length - 1 - idx})">Download</button>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function loadSave(index) {
+  const saves = JSON.parse(localStorage.getItem('disasterSaves') || '[]');
+  const save = saves[index];
+  if (!save) return;
+
+  // Rebuild table
+  const tbody = document.querySelector('tbody');
+  tbody.innerHTML = '';
+  save.rows.forEach(cells => {
+    const row = document.createElement('tr');
+    for (let i = 0; i < 4; i++) {
+      const cell = document.createElement('td');
+      cell.setAttribute('contenteditable', 'true');
+      if (i === 2) cell.classList.add('ml180');
+      if (i === 3) cell.classList.add('ml240');
+      cell.textContent = cells[i] || '';
+      row.appendChild(cell);
+    }
+    row.appendChild(createDateCell());
+    row.appendChild(createDropdownCell());
+    tbody.appendChild(row);
+  });
+
+  // Update dropdowns
+  const allDropdowns = document.querySelectorAll('select');
+  allDropdowns.forEach((sel, i) => {
+    if (save.dropdowns[i]) sel.value = save.dropdowns[i];
+  });
+
+  // Update section 2
+  const lines = document.querySelectorAll('.section-line');
+  save.section2.forEach((obj, idx) => {
+    const line = lines[idx];
+    if (!line) return;
+    line.querySelector('.edit-number').textContent = obj.number;
+    line.querySelector('span:nth-child(2)').textContent = obj.text;
+    line.querySelector('.edit-date').textContent = obj.date;
+    // after populating section2 numbers
+updateFinalSection2Total();
+
+  });
+
+  // Refresh calculations
+  calculate180mlTotal();
+  calculate240mlTotal();
+  updateTotals();
+  updateFinalSection1Total();
+  updateFinalSection2Total();
+}
+
+function downloadSave(index) {
+  const saves = JSON.parse(localStorage.getItem('disasterSaves') || '[]');
+  const save = saves[index];
+  if (!save) return;
+
+  const blob = new Blob([JSON.stringify(save, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `backup_${index + 1}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ✅ Run it AFTER generating the lines
+window.addEventListener("DOMContentLoaded", () => {
+  generateSectionTwoLines();
+  setupAutoSelect('.edit-text');
+  setupAutoSelect('.edit-number');
+  setupAutoSelect('.edit-date');
+    setupSection2Listeners(); // 👈 crucial!
+  calculateSection2Total();
+});
+
+// Initial setup
+window.addEventListener('DOMContentLoaded', () => {
+  setupInputListeners240ml();
+  setupInputListeners180ml(); // ✅ new
+  calculate240mlTotal();
+  calculate180mlTotal();
+  refreshSavePanel();
+});
+
+
+        </script>
+
+      </tbody>
+    </table>
+    <div class="add-btn-wrapper">
+  <button id="add-row-btn" onclick="addRow(); setupInputListeners240ml(); setupInputListeners180ml();">+</button>
+</div>
+
+<div class="summary-card">
+  <div class="summary-title"><span>القيمة الكلية</span></div>
+  <div class="summary-values">
+    <div class="value-box">
+      <div class="value-label">٢٤٠ مل</div>
+      <div class="value-separator"></div>
+      <div class="value-number" id="total-240">0</div>
+      <div class="value-x">x7100</div>
+    </div>
+    <div class="value-box">
+      <div class="value-label">١٨٠ مل</div>
+      <div class="value-separator"></div>
+      <div class="value-number" id="total-180">0</div>
+      <div class="value-x">x4600</div>
+    </div>
+  </div>
+</div>
+  </div>
+
+    <!-- Save entries injected here -->
+<!-- 💾 Floating Save Button -->
+<button id="floating-save-btn">💾</button>
+
+<!-- 💾 Save Panel -->
+<div id="save-panel" class="save-panel">
+  <h3>النسخ الاحتياطية</h3>
+  <div id="save-list" class="save-slot-container"></div>
+  <!-- 🗑 Trash Slot at Bottom -->
+<div id="delete-saves" class="trash-slot">
+  🗑 <span>مسح جميع النسخ</span>
+</div>
+
+  <!-- 🟥 Close Button INSIDE the panel -->
+  <button id="close-save-panel">إغلاق</button>
+</div>
+</body>
+</html>
