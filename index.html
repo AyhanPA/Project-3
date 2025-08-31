@@ -828,7 +828,7 @@ tbody tr {
     <div class="summary-line">
   دانية 180 مل شراب × 
   <span contenteditable="true" class="inline-num">60739</span> كارتون × 
-  <span contenteditable="true" class="inline-num">4600</span> = 
+  <span contenteditable="true" class="inline-num">4400</span> = 
   <strong contenteditable="true" class="highlight" id="overlay-180-total">0</strong> دينار 
   <select class="month-select">
     <option>يناير</option>
@@ -850,7 +850,7 @@ tbody tr {
   دانية 240 مل حبيات × 
   <span contenteditable="true" class="inline-num">45440</span> كارتون × 
   <span contenteditable="true" class="inline-num">7100</span> = 
-  <strong id="overlay-240-total" class="highlight">0</strong> دينار 
+  <strong contenteditable="true" id="overlay-240-total" class="highlight">0</strong> دينار 
   <select class="month-select">
       <option>يناير</option>
     <option>فبراير</option>
@@ -935,8 +935,8 @@ tbody tr {
     <table>
       <thead>
         <tr>
-          <th>ملاحضلت</th>
-          <th>رقم فاتورة</th>
+          <th>Head 1</th>
+          <th>Head 2</th>
           <th style="direction: rtl;">180 مل</th>
           <th style="direction: rtl;">240 مل</th>
           <th>التاريخ</th>
@@ -1149,7 +1149,7 @@ function updateFinalSection1Total() {
   const finalDisplay = document.getElementById("final-sec1-total");
   if (!finalDisplay) return;
 
-  const total = (val240 * 7100) + (val180 * 4600);
+  const total = (val240 * 7100) + (val180 * 4400);
   finalDisplay.textContent = total.toLocaleString('en-US') + ' دينار';
 }
 
@@ -1209,7 +1209,7 @@ function calculate180mlTotal() {
   });
 
   const highlight180 = document.getElementById('overlay-180-total');
-  const finalValue = total * 4600;
+  const finalValue = total * 4400;
   highlight180.textContent = finalValue.toLocaleString('en-US');
 }
 
@@ -1508,7 +1508,7 @@ window.addEventListener('DOMContentLoaded', () => {
       <div class="value-label">١٨٠ مل</div>
       <div class="value-separator"></div>
       <div class="value-number" id="total-180">0</div>
-      <div class="value-x">x4600</div>
+      <div class="value-x">x4400</div>
     </div>
   </div>
 </div>
